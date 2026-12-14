@@ -54,10 +54,9 @@ window.initApp = () => {
     for (let i = 0; i < 4; i++) window.renderSlot(i);
     window.autoLoad(); 
 
-    ['tab-sim', 'tab-db', 'tab-eff'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.paddingBottom = "320px";
-    });
+    // 下部の余白はSIMULATORのみ（DATABASE/EFFECTSは画面高さにフィットさせるため不要）
+    const simTab = document.getElementById('tab-sim');
+    if (simTab) simTab.style.paddingBottom = "320px";
 };
 
 window.renderSlot = (idx) => {

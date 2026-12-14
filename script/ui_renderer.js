@@ -172,7 +172,21 @@ window.renderDatabaseTable = (filterText = "") => {
         return 0;
     });
     const filtered = sortedData.filter(c => (c.name||"").toLowerCase().includes(term) || (c.main||"").toLowerCase().includes(term) || (c.subs && c.subs.some(s => s.toLowerCase().includes(term))));
-    tbody.innerHTML = filtered.map(c => `<tr class="hover:bg-white/5 border-b border-[#5d4534]/20"><td class="p-3 font-black grade-${(c.grade||'n').toLowerCase()}">${c.grade}</td><td class="p-3 font-bold text-yellow-50/80 text-sm">${c.name}</td><td class="p-3 text-yellow-600 font-black text-sm">${c.main || '-'}</td><td class="p-3 text-cyan-500/90 text-xs font-bold">${c.subs[0] || '-'}</td><td class="p-3 text-cyan-500/90 text-xs font-bold">${c.subs[1] || '-'}</td><td class="p-3 text-cyan-500/90 text-xs font-bold">${c.subs[2] || '-'}</td></tr>`).join('');
+    tbody.innerHTML = filtered.length
+        ? filtered.map(c => `<tr><td class="font-black grade-${(c.grade||'n').toLowerCase()}">${c.grade}</td><td class="font-bold text-yellow-50/80 text-sm">${c.name}</td><td class="text-yellow-600 font-black text-sm">${c.main || '-'}</td><td class="text-cyan-500/90 text-xs font-bold">${c.subs[0] || '-'}</td><td class="text-cyan-500/90 text-xs font-bold">${c.subs[1] || '-'}</td><td class="text-cyan-500/90 text-xs font-bold">${c.subs[2] || '-'}</td></tr>`).join('')
+        : `<tr><td colspan="6" class="text-center text-amber-200/30 italic py-10">該当するクリーチャーはありません</td></tr>`;
+
+    // 件数表示
+    const countEl = document.getElementById("db-count");
+    if (countEl) countEl.textContent = `${filtered.length} / ${creatureData.length}`;
+
+    // ソート中の列だけ ▲/▼ を強調表示
+    document.querySelectorAll('#tab-db th[data-sort]').forEach(th => {
+        const active = th.dataset.sort === window.currentSort.key;
+        th.classList.toggle('sort-active', active);
+        const ind = th.querySelector('.sort-ind');
+        if (ind) ind.textContent = active ? (window.currentSort.asc ? '▲' : '▼') : '▲▼';
+    });
 };
 
 window.renderEffectsTable = (filterText = "") => {
@@ -180,7 +194,7 @@ window.renderEffectsTable = (filterText = "") => {
     const body = document.getElementById("eff-table-body");
     if (!header || !body) return;
     
-    let headerHtml = `<th class="p-3 sticky-col col-name">パッシブ名</th><th class="p-3 sticky-col col-desc" style="left:160px">効果内容</th>`;
+    let headerHtml = `<th class="p-3 sticky-col col-name !text-xs">パッシブ名</th><th class="p-3 sticky-col col-desc !text-xs">効果内容</th>`;
     for (let i = 1; i <= 50; i++) headerHtml += `<th class="p-3 text-center min-w-[65px] font-bold text-amber-100/40 border-l border-white/5">Lv${i}</th>`;
     header.innerHTML = headerHtml;
 
@@ -195,17 +209,27 @@ window.renderEffectsTable = (filterText = "") => {
             lvCells += `<td class="val-cell ${val !== '-' ? 'has-val' : ''} text-[10px] text-slate-400 font-bold">${val}</td>`;
         }
         const isNew = d.name !== lastPName; lastPName = d.name;
-        return `<tr class="${isNew ? 'group-separator' : 'sub-row border-t border-[#5d4534]/20'}">
-            <td class="p-3 sticky-col col-name bg-[#241c14] font-bold text-slate-200 text-xs shadow-[2px_0_5px_rgba(0,0,0,0.5)]">${isNew ? d.name : ""}</td>
-            <td class="p-3 sticky-col col-desc bg-[#241c14] text-slate-400 font-bold text-[10px] shadow-[2px_0_5px_rgba(0,0,0,0.5)]" style="left:160px">${d.effect}</td>
+        return `<tr class="${isNew ? 'group-separator' : 'sub-row'}">
+            <td class="p-3 sticky-col col-name font-bold text-slate-200 text-xs">${isNew ? d.name : ""}</td>
+            <td class="p-3 sticky-col col-desc text-slate-400 font-bold text-[10px]">${d.effect}</td>
             ${lvCells}</tr>`;
-    }).join('');
+    }).join('') || `<tr><td colspan="52" class="text-left text-amber-200/30 italic py-10 pl-6 text-xs">該当するパッシブはありません</td></tr>`;
+
+    // 件数表示（パッシブ名のユニーク数）
+    const countEl = document.getElementById("eff-count");
+    if (countEl) {
+        const uniq = arr => new Set(arr.map(d => d.name)).size;
+        countEl.textContent = `${uniq(displayData)} / ${uniq(passiveDetails)}`;
+    }
 };
 
 window.setupTableHighlighting = () => {
     const table = document.querySelector('#tab-eff table');
     const tbody = document.getElementById('eff-table-body');
     if (!table || !tbody) return;
+    // タブを開くたびにリスナーが重複登録されるのを防ぐ
+    if (tbody.dataset.highlightBound) return;
+    tbody.dataset.highlightBound = "1";
 
     tbody.addEventListener('mouseover', (e) => {
         const cell = e.target.closest('td.val-cell'); if (!cell) return;

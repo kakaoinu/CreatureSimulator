@@ -10,38 +10,41 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="w-full overflow-x-auto">
-        <div class="w-fit p-4 md:p-8">
-            <header class="w-full mb-8 flex flex-col md:flex-row justify-between items-end gap-8 border-b border-[#5d4534]/50 pb-4">
+    <!-- アプリ全体: ヘッダー固定 + メイン領域のみスクロール -->
+    <div id="app" class="app-shell">
+        <header class="flex-none px-4 md:px-8 pt-4 md:pt-6">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4 border-b border-[#5d4534]/50 pb-4">
                 <div class="border-l-4 border-red-700 pl-4">
-                    <h1 class="text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-100 via-red-600 to-yellow-500 italic leading-none drop-shadow-[0_0_15px_rgba(255,0,0,0.4)]">
-                        CREATURE SIMULATOR <span class="text-[10px] font-bold text-red-100 border border-red-600 px-2 py-0.5 rounded ml-2 italic bg-red-950/60">v1.0.0 PROTOTYPE</span>
+                    <h1 class="text-2xl md:text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-100 via-red-600 to-yellow-500 italic leading-none drop-shadow-[0_0_15px_rgba(255,0,0,0.4)]">
+                        CREATURE SIMULATOR <span class="text-[10px] font-bold text-red-100 border border-red-600 px-2 py-0.5 rounded ml-2 italic bg-red-950/60 align-middle">v1.0.0 PROTOTYPE</span>
                     </h1>
                     <p class="text-amber-200/40 text-[10px] font-bold uppercase tracking-widest mt-2">Data Precision Edition</p>
                 </div>
 
-                <div class="flex items-center gap-4">
-                    <div class="flex gap-3 bg-black/60 p-2 rounded-xl border border-[#8a6e54]/50 shadow-[inset_0_2px_10px_rgba(0,0,0,1)]">
-                        <button onclick="window.allClear()" class="relative group overflow-hidden w-32 py-2 rounded-lg transition-all duration-300 border border-blue-500/40 bg-gradient-to-b from-blue-900/30 to-black hover:border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_0_25px_rgba(59,130,246,0.4)]">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex gap-2 bg-black/60 p-1.5 rounded-xl border border-[#8a6e54]/50 shadow-[inset_0_2px_10px_rgba(0,0,0,1)]">
+                        <button onclick="window.allClear()" class="relative group overflow-hidden w-28 py-2 rounded-lg transition-all duration-300 border border-blue-500/40 bg-gradient-to-b from-blue-900/30 to-black hover:border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_0_25px_rgba(59,130,246,0.4)]">
                             <span class="relative z-10 text-[11px] font-black text-blue-400 group-hover:text-blue-200 tracking-[0.2em]">CLEAR</span>
                             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         </button>
-                        
-                        <button onclick="window.openSaveModal()" class="relative group overflow-hidden w-32 py-2 rounded-lg transition-all duration-300 border border-emerald-500/40 bg-gradient-to-b from-emerald-900/40 to-black hover:border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)]">
-                            <span class="relative z-10 text-[11px] font-black text-emerald-400 group-hover:text-white tracking-[0.2em]">SAVE&LOAD</span>
+
+                        <button onclick="window.openSaveModal()" class="relative group overflow-hidden w-28 py-2 rounded-lg transition-all duration-300 border border-emerald-500/40 bg-gradient-to-b from-emerald-900/40 to-black hover:border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)]">
+                            <span class="relative z-10 text-[11px] font-black text-emerald-400 group-hover:text-white tracking-[0.2em]">SAVE&amp;LOAD</span>
                             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         </button>
                     </div>
-                    <div class="flex gap-2 bg-black/60 p-1.5 rounded-lg border border-[#8a6e54]">
-                        <button onclick="switchTab('sim')" id="tab-btn-sim" class="tab-btn active px-6 py-2 rounded-md text-xs font-black transition-all">SIMULATOR</button>
-                        <button onclick="switchTab('db')" id="tab-btn-db" class="tab-btn px-6 py-2 rounded-md text-xs font-black transition-all">DATABASE</button>
-                        <button onclick="switchTab('eff')" id="tab-btn-eff" class="tab-btn px-6 py-2 rounded-md text-xs font-black transition-all">EFFECTS</button>
-                    </div>
+                    <nav class="flex gap-1.5 bg-black/60 p-1.5 rounded-xl border border-[#8a6e54]">
+                        <button onclick="switchTab('sim')" id="tab-btn-sim" class="tab-btn active px-5 py-2 rounded-lg text-xs font-black transition-all">SIMULATOR</button>
+                        <button onclick="switchTab('db')" id="tab-btn-db" class="tab-btn px-5 py-2 rounded-lg text-xs font-black transition-all">DATABASE</button>
+                        <button onclick="switchTab('eff')" id="tab-btn-eff" class="tab-btn px-5 py-2 rounded-lg text-xs font-black transition-all">EFFECTS</button>
+                    </nav>
                 </div>
-            </header>
+            </div>
+        </header>
 
-        <main class="w-full">
-            <div id="tab-sim" class="tab-content">
+        <main id="app-main" class="app-main custom-scroll px-4 md:px-8 pt-5 pb-6">
+            <!-- SIMULATOR: 横に長いので w-fit にして main 内で横スクロール -->
+            <div id="tab-sim" class="tab-content w-fit" style="padding-right: 340px;">
                 <div class="flex items-center gap-2 mb-4 px-2 group relative w-fit cursor-help">
                     <span class="text-amber-500 text-xs animate-pulse">※</span>
                     <p class="text-amber-100/50 font-bold text-[11px] tracking-wider border-b border-dashed border-amber-900/50 group-hover:text-amber-200 group-hover:border-amber-500 transition-all">
@@ -56,49 +59,49 @@
                 <div id="slots-container" class="w-full"></div>
             </div>
 
-            <div id="tab-db" class="tab-content hidden">
-                <div class="rs-card p-6 rounded-xl">
-                    <div class="border-b-2 border-amber-700/50 mb-6 pb-2 px-3 bg-amber-950/30 rounded">
-                        <span class="text-yellow-500 font-black text-sm uppercase tracking-tighter">クリーチャー早見表</span>
+            <!-- DATABASE: 画面の残り高さにぴったり収め、表の中だけスクロール -->
+            <div id="tab-db" class="tab-content hidden h-full">
+                <section class="rs-card panel-fill">
+                    <div class="panel-head">
+                        <span class="panel-title">クリーチャー早見表</span>
+                        <span id="db-count" class="panel-count"></span>
                     </div>
-                    <div class="mb-6">
-                        <input type="text" id="db-search" placeholder="検索..." class="w-full bg-black/60 border border-[#8a6e54] rounded-lg p-3 text-sm text-yellow-100 outline-none" oninput="window.renderDatabaseTable(this.value)">
-                    </div>
-                    <div class="overflow-x-auto overflow-y-auto max-h-[70vh] rounded-lg border border-[#8a6e54]/50 custom-scroll"></div><div class="overflow-x-auto rounded-lg border border-[#8a6e54]/50 max-h-[70vh] overflow-y-auto custom-scroll">
-                            <table class="w-full text-xs text-left border-collapse bg-black/20">
-                                <thead class="sticky top-0 z-50 bg-[#2a1b13]">
-                                    <tr class="text-amber-100 border-b-2 border-amber-700/50 select-none">
-                                    <th onclick="window.handleSort('grade')" class="p-3 cursor-pointer">等級 ▲▼</th>
-                                    <th onclick="window.handleSort('name')" class="p-3 cursor-pointer">名前 ▲▼</th>
-                                    <th onclick="window.handleSort('main')" class="p-3 cursor-pointer text-yellow-500">メイン ▲▼</th>
-                                    <th class="p-3">サブ1</th>
-                                    <th class="p-3">サブ2</th>
-                                    <th class="p-3">サブ3</th>
+                    <input type="text" id="db-search" placeholder="名前・パッシブ名で検索..." class="rs-search" oninput="window.renderDatabaseTable(this.value)">
+                    <div class="table-scroll custom-scroll">
+                        <table class="w-full text-xs text-left border-collapse db-table">
+                            <thead>
+                                <tr class="select-none">
+                                    <th data-sort="grade" onclick="window.handleSort('grade')" class="sortable w-20">等級<span class="sort-ind"></span></th>
+                                    <th data-sort="name" onclick="window.handleSort('name')" class="sortable">名前<span class="sort-ind"></span></th>
+                                    <th data-sort="main" onclick="window.handleSort('main')" class="sortable text-yellow-500">メイン<span class="sort-ind"></span></th>
+                                    <th>サブ1</th>
+                                    <th>サブ2</th>
+                                    <th>サブ3</th>
                                 </tr>
                             </thead>
-                            <tbody id="db-table-body" class="divide-y divide-[#8a6e54]/20"></tbody>
+                            <tbody id="db-table-body"></tbody>
                         </table>
                     </div>
-                </div>
+                </section>
             </div>
 
-            <div id="tab-eff" class="tab-content hidden">
-                <div class="rs-card p-6 rounded-xl">
-                    <div class="border-b-2 border-amber-700/50 mb-6 pb-2 px-3 bg-amber-950/30 rounded">
-                        <span class="text-yellow-500 font-black text-sm uppercase tracking-tighter">パッシブ詳細データ</span>
+            <!-- EFFECTS: 同上。縦横スクロールバーが常に画面内に表示される -->
+            <div id="tab-eff" class="tab-content hidden h-full">
+                <section class="rs-card panel-fill">
+                    <div class="panel-head">
+                        <span class="panel-title">パッシブ詳細データ</span>
+                        <span id="eff-count" class="panel-count"></span>
                     </div>
-                    <div class="mb-6">
-                        <input type="text" id="eff-search" placeholder="パッシブ名で検索..." class="w-full bg-black/60 border border-[#8a6e54] rounded-lg p-3 text-sm text-yellow-100 outline-none" oninput="window.renderEffectsTable(this.value)">
-                    </div>
-                    <div class="overflow-x-auto rounded-lg border border-[#8a6e54]/50 max-h-[70vh] overflow-y-auto relative custom-scroll">
-                        <table class="w-max text-[10px] text-left border-collapse bg-[#1a1510]">
-                            <thead class="sticky top-0 z-50">
-                                <tr id="eff-table-header" class="text-amber-100 bg-[#1e1a15] border-b-2 border-[#5e4a37]"></tr>
+                    <input type="text" id="eff-search" placeholder="パッシブ名で検索..." class="rs-search" oninput="window.renderEffectsTable(this.value)">
+                    <div class="table-scroll custom-scroll">
+                        <table class="w-max text-[10px] text-left border-collapse eff-table">
+                            <thead>
+                                <tr id="eff-table-header" class="text-amber-100"></tr>
                             </thead>
                             <tbody id="eff-table-body"></tbody>
                         </table>
                     </div>
-                </div>
+                </section>
             </div>
         </main>
     </div>

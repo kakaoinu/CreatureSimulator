@@ -60,20 +60,121 @@ body {
 }
 .rs-font-lcd { font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em; font-weight: 700; }
 
-.tab-btn { background: rgba(42, 27, 19, 0.8); color: #d4bcad; border: 1px solid #5d4534; cursor: pointer; }
-.tab-btn.active { background: #cc0000; color: #fff; border-color: #ffd700; box-shadow: 0 0 20px rgba(204, 0, 0, 0.6); }
+.tab-btn { background: rgba(42, 27, 19, 0.8); color: #d4bcad; border: 1px solid #5d4534; cursor: pointer; letter-spacing: 0.08em; }
+.tab-btn:hover:not(.active) { background: rgba(70, 45, 30, 0.9); color: #fff; border-color: #8a6e54; }
+.tab-btn.active { background: linear-gradient(to bottom, #e00000, #990000); color: #fff; border-color: #ffd700; box-shadow: 0 0 18px rgba(204, 0, 0, 0.55); }
+
+/* --- 3.5 Layout: ヘッダー固定 + メインのみスクロール --- */
+.app-shell {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+.app-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+/* DATABASE / EFFECTS パネル: 残り高さいっぱいに広がり、表だけスクロール */
+.panel-fill {
+    height: 100%;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+.panel-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(69, 26, 3, 0.3);
+    border-bottom: 2px solid rgba(180, 83, 9, 0.5);
+    border-radius: 6px;
+}
+.panel-title { color: #eab308; font-weight: 900; font-size: 14px; letter-spacing: -0.02em; }
+.panel-count { color: rgba(254, 243, 199, 0.5); font-size: 11px; font-weight: 700; font-family: 'Orbitron', 'Noto Sans JP', sans-serif; }
+
+.rs-search {
+    flex: none;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #8a6e54;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #fef9c3;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.rs-search::placeholder { color: rgba(254, 243, 199, 0.3); }
+.rs-search:focus { border-color: #eab308; box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.15); }
+
+.table-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid rgba(138, 110, 84, 0.5);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+}
+.table-scroll thead th { position: sticky; top: 0; z-index: 30; }
+
+/* DATABASE テーブル */
+.db-table thead th {
+    background: #2a1b13;
+    color: #fef3c7;
+    padding: 10px 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    border-bottom: 2px solid rgba(180, 83, 9, 0.6);
+}
+.db-table th.sortable { cursor: pointer; transition: background .15s; }
+.db-table th.sortable:hover { background: #3a2619; }
+.db-table th.sort-active { background: #3a2619; }
+.db-table .sort-ind { margin-left: 6px; font-size: 9px; opacity: .35; }
+.db-table th.sort-active .sort-ind { opacity: 1; color: #facc15; }
+.db-table tbody tr { border-bottom: 1px solid rgba(93, 69, 52, 0.25); }
+.db-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+.db-table tbody tr:hover { background: rgba(245, 158, 11, 0.08); }
+.db-table td { padding: 9px 12px; white-space: nowrap; }
+
+/* EFFECTS テーブルヘッダー */
+.eff-table thead th {
+    background: #1e1a15;
+    border-bottom: 2px solid #5e4a37;
+    white-space: nowrap;
+}
 
 /* --- 4. EFFECTS: Recovered Original Layout & Highlight --- */
-#tab-eff .sticky-col { 
-    position: sticky; 
-    z-index: 40; 
-    background-color: #241c14 !important; 
-    box-shadow: inset -1px 0 0 #4a3b2b; 
+/*
+ * border-collapse: collapse だと罫線がセルではなく表の持ち物になり、
+ * 固定列の罫線部分だけがスクロールして下の数値が透けるため separate にする
+ */
+#tab-eff .eff-table { border-collapse: separate !important; border-spacing: 0; }
+#tab-eff .eff-table tbody tr.group-separator > td { border-top: 4px solid #b45309; }
+#tab-eff .eff-table tbody tr.sub-row > td { border-top: 1px solid rgba(93, 69, 52, 0.2); }
+
+#tab-eff .sticky-col {
+    position: sticky;
+    z-index: 20;
+    background-color: #241c14 !important;
+    background-clip: border-box;
 }
-#tab-eff .col-name { left: 0; min-width: 160px; max-width: 160px; color: #f59e0b; font-weight: 900; font-size: 14px; text-align: center; border-right: 2px solid #5e4a37 !important; }
-#tab-eff .col-desc { left: 160px; min-width: 300px; max-width: 300px; color: #d1d5db; font-size: 13px; text-align: left; padding-left: 15px !important; border-right: 3px solid #5e4a37 !important; }
+/* 幅を完全固定し、2列目の left と一致させる（隙間・重なりを作らない） */
+#tab-eff .col-name { left: 0; width: 160px; min-width: 160px; max-width: 160px; color: #f59e0b; font-weight: 900; font-size: 14px; text-align: center; border-right: 2px solid #5e4a37 !important; }
+#tab-eff .col-desc { left: 160px; width: 300px; min-width: 300px; max-width: 300px; color: #d1d5db; font-size: 13px; text-align: left; padding-left: 15px !important; border-right: 3px solid #5e4a37 !important; box-shadow: 6px 0 10px -2px rgba(0, 0, 0, 0.7); }
+
+/* 左上の固定セル（縦横どちらにスクロールしても最前面） */
+#tab-eff thead th.sticky-col { top: 0; z-index: 40; }
 
 /* 十字ハイライト */
+#tab-eff thead th.col-highlight { background-color: #4a3419 !important; color: #fbbf24 !important; }
 .row-highlight td { background-color: rgba(245, 158, 11, 0.15) !important; }
 .col-highlight { background-color: rgba(245, 158, 11, 0.15) !important; }
 .val-focus { 
@@ -84,11 +185,12 @@ body {
 
 .val-cell { min-width: 65px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 8px 4px; color: #94a3b8; }
 .val-cell.has-val { color: #fff; }
-.group-separator { border-top: 4px solid #b45309 !important; }
 
 /* Utils */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #5d4534; border-radius: 3px; }
-.custom-scroll { scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.35); }
+::-webkit-scrollbar-thumb { background: #5d4534; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #8a6e54; background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+.custom-scroll { scrollbar-width: thin; scrollbar-color: #5d4534 rgba(0, 0, 0, 0.35); }
 .hidden { display: none !important; }
