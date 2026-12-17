@@ -77,6 +77,15 @@ body {
     overflow: auto;
 }
 
+.app-footer {
+    flex: none;
+    padding: 5px 16px;
+    border-top: 1px solid rgba(93, 69, 52, 0.5);
+    color: #bda996;
+    font-size: 11px;
+    text-align: center;
+}
+
 /* DATABASE / EFFECTS パネル: 残り高さいっぱいに広がり、表だけスクロール */
 .panel-fill {
     height: 100%;
